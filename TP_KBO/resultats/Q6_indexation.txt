@@ -1,0 +1,9 @@
+AVANT INDEXATION
+(4, 0, 216, 'SCAN activity')
+(12, 0, 45, 'SEARCH enterprise USING COVERING INDEX sqlite_autoindex_enterprise_1 (EnterpriseNumber=?)')
+(25, 0, 0, 'USE TEMP B-TREE FOR DISTINCT')
+
+APRES INDEXATION
+(5, 0, 62, 'SEARCH activity USING INDEX idx_activity_nace (NaceCode=?)')
+(14, 0, 45, 'SEARCH enterprise USING COVERING INDEX sqlite_autoindex_enterprise_1 (EnterpriseNumber=?)')
+(27, 0, 0, 'USE TEMP B-TREE FOR DISTINCT')
