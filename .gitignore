@@ -1,0 +1,18 @@
+
+# Données CSV
+TP_Chinook/data/*.csv
+
+# Bases de données
+*.db
+
+# Environnements virtuels
+.venv/
+.venv-1/
+venv/
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Variables secrètes
+.env
