@@ -1,12 +1,13 @@
 
 import pandas as pd
 from pathlib import Path
+from shutil import copy2
 
 # Dossier contenant les données
-DOSSIER = Path(".")
+DOSSIER = Path(__file__).resolve().parents[1]
 
 # Dossier qui contiendra les fichiers de l'échantillon
-DOSSIER_SORTIE = Path("data_echantillon")
+DOSSIER_SORTIE = DOSSIER / "data_echantillon"
 
 # Création du dossier s'il n'existe pas
 DOSSIER_SORTIE.mkdir(exist_ok=True)
@@ -87,3 +88,6 @@ fichiers_a_filtrer = {
 
 for fichier, colonne in fichiers_a_filtrer.items():
     filtrer_fichier(fichier, colonne)
+
+# Le dictionnaire des codes est conservé intégralement.
+copy2(DOSSIER / "code.csv", DOSSIER_SORTIE / "code.csv")
