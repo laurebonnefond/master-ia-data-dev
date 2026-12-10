@@ -1,13 +1,15 @@
 from pathlib import Path
 import pandas as pd
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
+from modelisation import engine, RACINE
         
 
 # Chemin vers les fichiers CSV
-DOSSIER = Path(__file__).resolve().parent / "data_echantillon"
+DOSSIER = RACINE / "data_echantillon"
 
 # Connexion à la base SQLite existante
-engine = create_engine("sqlite:///kbo.db")
+if not (RACINE / "kbo.db").is_file():
+    raise FileNotFoundError("Exécutez modelisation.py avant l’importation.")
 # Tables restant à remplir
 # Liste des tables à remplir
 tables = [
