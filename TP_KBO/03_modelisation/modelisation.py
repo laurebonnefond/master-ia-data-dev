@@ -179,7 +179,11 @@ class Code(Base):
     Description: Mapped[str] = mapped_column(Text)
 
 # 3. Connexion à SQLite
-engine = create_engine("sqlite:///kbo.db")
+from pathlib import Path
+from sqlalchemy.engine import URL
+
+RACINE = Path(__file__).resolve().parents[1]
+engine = create_engine(URL.create("sqlite", database=str(RACINE / "kbo.db")))
 
 # 4. Fonction de création des tables
 def creer_tables():
