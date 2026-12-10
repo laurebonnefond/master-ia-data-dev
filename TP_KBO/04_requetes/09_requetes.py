@@ -1,23 +1,16 @@
-from sqlalchemy import create_engine, select, func,text
+from sqlalchemy import select, func, text
 from sqlalchemy.orm import Session
 import pandas as pd
 from pathlib import Path
 
-# Réutilisation des modèles existants (nom de fichier commençant par un chiffre).
-from importlib.util import spec_from_file_location, module_from_spec
+# Import des modèles du dossier voisin
 import sys
-
 RACINE = Path(__file__).resolve().parents[1]
-# La base utilisée par les scripts d'import est relative au dossier courant.
-if not Path("kbo.db").is_file():
-    raise FileNotFoundError("Placez-vous dans le dossier contenant kbo.db avant de lancer ce script.")
-spec = spec_from_file_location("modelisation", RACINE / "03_modelisation" / "06_modelisation.py")
-modelisation = module_from_spec(spec)
-sys.modules[spec.name] = modelisation
-spec.loader.exec_module(modelisation)
-from modelisation import Enterprise, Address, Denomination, Contact, Establishment, Code, Activity
+sys.path.insert(0, str(RACINE / "03_modelisation"))
+from modelisation import engine, Enterprise, Address, Denomination, Contact, Establishment, Code, Activity
 
-engine = create_engine("sqlite:///kbo.db")
+if not (RACINE / "kbo.db").is_file():
+    raise FileNotFoundError("Exécutez modelisation.py puis 07_import_donnees.py.")
 
 def question_1():
 
