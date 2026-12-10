@@ -1,6 +1,8 @@
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
+from modelisation import engine, RACINE
 
-engine = create_engine("sqlite:///kbo.db")
+if not (RACINE / "kbo.db").is_file():
+    raise FileNotFoundError("Base kbo.db absente.")
 
 tables = [
     "enterprise",
