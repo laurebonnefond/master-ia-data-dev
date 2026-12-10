@@ -12,6 +12,22 @@
 
 ## 0. Comprendre où taper une commande
 
+### Schéma — Où suis-je ?
+```mermaid
+flowchart TD
+ A["Où taper ma commande ?"] --> B["Terminal : PowerShell ou Bash"]
+ A --> C["Interpréteur Python : >>>"]
+ A --> D["Fichier .py ou cellule .ipynb"]
+ B --> E["git, pip, python mon_fichier.py"]
+ C --> F["print, import, calculs"]
+ D --> G["Code Python à enregistrer et exécuter"]
+ classDef bleu fill:#dbeafe,stroke:#2563eb,color:#172554
+ classDef vert fill:#dcfce7,stroke:#15803d,color:#14532d
+ class B,C,D bleu
+ class E,F,G vert
+```
+
+
   -----------------------------------------------------------------------
   Ce que tu vois          Où tu te trouves        Ce que tu peux y faire
   ----------------------- ----------------------- -----------------------
@@ -39,6 +55,19 @@ Pour quitter l'interpréteur Python (`>>>`) : `exit()`.
 ------------------------------------------------------------------------
 
 ## 1. Démarrer un projet Python
+
+### Schéma — Préparer son environnement
+```mermaid
+flowchart TD
+ A["Ouvrir le dossier du projet"] --> B["python -m venv .venv"]
+ B --> C["Activer .venv"]
+ C --> D["Installer les bibliothèques avec pip"]
+ D --> E["Écrire et exécuter le code"]
+ E --> F["Enregistrer les dépendances"]
+ F --> G["requirements.txt"]
+```
+**Codespaces (Bash/Linux) :** pour activer un environnement déjà créé, utiliser `source .venv/bin/activate`. La commande PowerShell ci-dessous concerne Windows.
+
 
 ### Créer un environnement virtuel
 
@@ -75,6 +104,21 @@ where.exe python
 ------------------------------------------------------------------------
 
 ## 2. Installer et gérer les bibliothèques avec pip
+
+### Schéma — Python, pip, venv et requirements
+```mermaid
+flowchart LR
+ A["Python : interpréteur"] --> B["venv : environnement isolé"]
+ B --> C["pip : installe les paquets"]
+ C --> D["SQLAlchemy, Pandas..."]
+ D -->|"pip freeze"| E["requirements.txt"]
+ E -->|"pip install -r"| F["Autre environnement"]
+ classDef bleu fill:#dbeafe,stroke:#2563eb,color:#172554
+ classDef vert fill:#dcfce7,stroke:#15803d,color:#14532d
+ class A,B,C bleu
+ class D,E,F vert
+```
+
 
 **Installer SQLAlchemy :**
 
@@ -120,6 +164,42 @@ python -m pip install -r requirements.txt
 
 ## 3. Exécuter du code Python
 
+### Schéma — Définir, appeler, récupérer, afficher
+```mermaid
+flowchart TD
+ A["def calcul : définir"] --> B["calcul : appeler avec des arguments"]
+ B --> C["return : transmettre le résultat"]
+ C --> D["Variable resultat"]
+ D --> E["print : afficher ou réutiliser"]
+```
+```python
+def calcul(a, b):
+    return a + b
+
+resultat = calcul(10, 5)
+print(resultat)  # 15
+```
+
+| print() | return |
+|---|---|
+| Affiche dans le terminal | Renvoie une valeur à l'appelant |
+| Ne transmet pas la valeur affichée | Permet de stocker et réutiliser la valeur |
+| Sans return explicite, la fonction renvoie None | Termine l'exécution de la fonction |
+
+### Schéma — Architecture classique d'un script
+```mermaid
+flowchart TD
+ A["Imports"] --> B["Configuration et constantes"]
+ B --> C["Classes / modèles si nécessaires"]
+ C --> D["Définition des fonctions"]
+ D --> E["if __name__ == '__main__':"]
+ E --> F["Appels de fonctions et résultats"]
+```
+Cette organisation est une convention, non une obligation. Le corps d'une fonction s'exécute lorsqu'elle est appelée.
+
+[Approfondir : architecture et logique](01_Architecture_et_logique/README.md)
+
+
 **Lancer l'interpréteur interactif :**
 
 ``` powershell
@@ -153,6 +233,40 @@ python -c "import sqlalchemy; print(sqlalchemy.__version__)"
 ------------------------------------------------------------------------
 
 ## 4. SQLAlchemy --- les premières notions ORM
+
+### Carte synthétique — Qui fait quoi dans un ORM ?
+```mermaid
+flowchart TD
+ A["Programme Python"] --> B["Modèles : classes et colonnes"]
+ A --> C["Engine : connexion"]
+ A --> D["Session : opérations ORM"]
+ B --> E["select / join / where"]
+ E --> D
+ D --> C
+ C --> F["Base SQLite"]
+ D --> G["execute / scalars / all : lecture"]
+ D --> H["add / delete : changements"]
+ H --> I["commit : valider"]
+ H --> J["rollback : annuler la transaction"]
+ classDef bleu fill:#dbeafe,stroke:#2563eb,color:#172554
+ classDef vert fill:#dcfce7,stroke:#15803d,color:#14532d
+ class B,C,D bleu
+ class G,I,J vert
+```
+
+### Schéma — Requête Data du TP KBO
+```mermaid
+flowchart LR
+ A["select : colonnes"] --> B["join : relier"]
+ B --> C["where : filtrer"]
+ C --> D["distinct : dédoublonner"]
+ D --> E["execute + all"]
+ E --> F["DataFrame"]
+ F --> G["to_csv"]
+```
+
+**Index :** `CREATE INDEX` crée une structure facilitant certaines recherches. `EXPLAIN QUERY PLAN` permet de vérifier si SQLite utilise cet index. Un plan amélioré ne prouve pas à lui seul un gain de temps mesuré.
+
 
 ### Les quatre éléments à distinguer
 
@@ -226,6 +340,23 @@ les changements de la transaction qui n'ont pas été validés.
 
 ## 5. Git --- les commandes essentielles
 
+### Schéma — Le trajet de mes fichiers
+```mermaid
+flowchart TD
+ A["Fichiers de travail"] -->|"git add"| B["Zone de préparation"]
+ B -->|"git commit"| C["Historique Git local"]
+ C -->|"git push"| D["GitHub : dépôt distant"]
+ D -->|"git pull"| A
+ classDef bleu fill:#dbeafe,stroke:#2563eb,color:#172554
+ classDef vert fill:#dcfce7,stroke:#15803d,color:#14532d
+ class A,B,C bleu
+ class D vert
+```
+`git status` permet de contrôler les modifications à chaque étape. Avant un pull, vérifier si des modifications locales sont en attente. Avant un commit, vérifier les fichiers préparés : préférer `git add chemin/du/fichier` si l'on ne souhaite pas tout publier.
+
+**Attention :** le commit Git enregistre une version du code ; le commit SQLAlchemy valide une transaction dans la base. Ce sont deux opérations différentes.
+
+
 À exécuter dans le terminal, depuis le dossier du dépôt Git.
 
   Objectif                             Commande
@@ -245,6 +376,16 @@ les changements de la transaction qui n'ont pas été validés.
 
 ## 6. VS Code --- repères pratiques
 
+### Schéma — Local, distant et cloud
+```mermaid
+flowchart TD
+ A["GitHub : dépôt distant"] <-->|"pull / push"| B["VS Code local + Git installé"]
+ A <-->|"pull / push"| C["Codespaces : VS Code et Git dans le cloud"]
+ A <-->|"lecture / modifications autorisées"| D["ChatGPT connecté à GitHub"]
+```
+Sur un PC professionnel sans Git installé, Codespaces permet de travailler depuis le navigateur. Les bases locales et fichiers ignorés ne sont pas automatiquement transférés.
+
+
 -   **Open Folder** : ouvrir le dossier du projet. C'est le meilleur
     point de départ.
 -   **Terminal \> New Terminal** : ouvrir un terminal.
@@ -263,6 +404,23 @@ utiliser le terminal avec `python mon_fichier.py`.
 ------------------------------------------------------------------------
 
 ## 7. Dépannage --- erreurs fréquentes
+
+### Arbre de décision — Mon programme ne fonctionne pas
+```mermaid
+flowchart TD
+ A["Lire le message d'erreur"] --> B{"Quel type de problème ?"}
+ B -->|"Commande inconnue"| C["Vérifier terminal, installation et PATH"]
+ B -->|"ModuleNotFoundError"| D["Vérifier .venv et pip show"]
+ B -->|"SyntaxError"| E["Vérifier syntaxe et indentation"]
+ B -->|"Fichier introuvable"| F["Vérifier dossier courant et chemins"]
+ B -->|"Résultat incorrect"| G["Vérifier données, filtres et étapes"]
+ C --> H["Relancer et contrôler"]
+ D --> H
+ E --> H
+ F --> H
+ G --> H
+```
+
 
   -----------------------------------------------------------------------
   Message ou situation                Première vérification
@@ -349,3 +507,26 @@ Ne versionne pas `.venv` sur GitHub : ajoute `.venv/` dans le fichier
 
 *Carnet de travail évolutif --- complète-le au fil des cours et des
 exercices.*
+
+
+## 10. Carte mentale — Le réflexe avant de coder
+
+```mermaid
+flowchart TD
+ A["Objectif : lire tout l'énoncé"] --> B["Entrées : CSV, SQLite, API..."]
+ B --> C["Sortie attendue"]
+ C --> D["Algorithme : étapes en français"]
+ D --> E["Choisir les outils et coder"]
+ E --> F["Tester et corriger"]
+ F --> G["Documenter et publier"]
+ F -->|"Erreur"| E
+```
+
+```mermaid
+flowchart LR
+ A["INPUT : données"] --> B["PROCESS : traitement"] --> C["OUTPUT : résultat"]
+```
+
+**Mémo :** comprendre avant de coder ; définir avant d'appeler ; tester avant de publier.
+
+[Le cours complet Architecture et logique](01_Architecture_et_logique/README.md)
