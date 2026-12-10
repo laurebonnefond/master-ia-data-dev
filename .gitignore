@@ -16,3 +16,7 @@ __pycache__/
 
 # Variables secrètes
 .env
+
+# KBO : données sources et échantillons générés (conserver les résultats)
+/TP_KBO/*.csv
+/TP_KBO/data_echantillon/
