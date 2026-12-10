@@ -1,6 +1,7 @@
 from pathlib import Path
 import pandas as pd
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
+        
 
 # Chemin vers les fichiers CSV
 DOSSIER = Path(__file__).resolve().parent / "data_echantillon"
@@ -8,10 +9,17 @@ DOSSIER = Path(__file__).resolve().parent / "data_echantillon"
 # Connexion à la base SQLite existante
 engine = create_engine("sqlite:///kbo.db")
 # Tables restant à remplir
+# Liste des tables à remplir
 tables = [
+    "enterprise",
+    "establishment",
+    "denomination",
+    "address",
+    "activity",
     "contact",
     "code"
 ]
+
 
 # Importation par lots
 for table in tables:
@@ -19,6 +27,14 @@ for table in tables:
     total = 0
 
     with engine.begin() as connexion:
+
+        nombre = connexion.execute(
+            text(f"SELECT COUNT(*) FROM {table}")
+        ).scalar()
+
+        if nombre > 0:
+            print(f"{table} : déjà remplie")
+            continue
 
         for lot in pd.read_csv(
             DOSSIER / f"{table}.csv",
