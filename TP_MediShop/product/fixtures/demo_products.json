@@ -1,0 +1,50 @@
+[
+  {
+    "model": "product.product",
+    "pk": 1,
+    "fields": {
+      "name": "Stéthoscope double pavillon",
+      "description": "Stéthoscope professionnel pour l'auscultation cardiaque et pulmonaire.",
+      "category": "Diagnostic",
+      "price": 89.9,
+      "stock": 15,
+      "createdAt": "2026-12-10T14:57:59.286736Z"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 2,
+    "fields": {
+      "name": "Tensiomètre électronique",
+      "description": "mesure et surveillance tension artérielle",
+      "category": "Surveillance",
+      "price": 69.9,
+      "stock": 12,
+      "createdAt": "2026-12-10T14:59:00.561453Z"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 3,
+    "fields": {
+      "name": "Oxymètre de pouls",
+      "description": "mesures saturation oxygène et pouls",
+      "category": "Surveillance",
+      "price": 39.9,
+      "stock": 25,
+      "createdAt": "2026-12-10T14:59:42.563368Z"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": 4,
+    "fields": {
+      "name": "Mallette de soins infirmiers",
+      "description": "retrouver dans cette magnifique mallette de soins infirmiers tous les produits dont vous avez besoin pour vos patients qui ont bobo : 10 types de de pansements différents, Chlorexidine, compresses stériles, gants Usage unique tout y est N'hésitez pas",
+      "category": "Soins",
+      "price": 119.9,
+      "stock": 8,
+      "createdAt": "2026-12-10T15:01:47.657357Z"
+    }
+  }
+]
