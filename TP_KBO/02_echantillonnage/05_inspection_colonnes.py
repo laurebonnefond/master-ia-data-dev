@@ -1,7 +1,7 @@
 import pandas as pd
 from pathlib import Path
 
-DOSSIER = Path(__file__).resolve().parent
+DOSSIER = Path(__file__).resolve().parents[1] / "data_echantillon"
 
 fichiers = [
     "enterprise.csv",
